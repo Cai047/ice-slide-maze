@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="Script" path="res://scripts/board_view.gd" id="2_board"]
+[ext_resource type="Script" path="res://scripts/lagoon_view.gd" id="3_lagoon"]
 [ext_resource type="FontFile" path="res://assets/fonts/NationalPark.ttf" id="4_park"]
 [ext_resource type="FontFile" path="res://assets/fonts/AtkinsonHyperlegibleNext.ttf" id="5_reading"]
 
@@ -154,3 +155,93 @@ theme_override_colors/font_color = Color(0.65, 0.83, 0.79, 1)
 theme_override_fonts/font = ExtResource("5_reading")
 theme_override_font_sizes/font_size = 16
 text = "Arrow keys or WASD to slide     ·     R to restart"
+
+[node name="Cover" type="CanvasLayer" parent="."]
+
+[node name="Backdrop" type="ColorRect" parent="Cover"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.064, 0.156, 0.18, 1)
+
+[node name="Center" type="CenterContainer" parent="Cover/Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Spread" type="Control" parent="Cover/Backdrop/Center"]
+custom_minimum_size = Vector2(852, 406)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Lagoon" type="Control" parent="Cover/Backdrop/Center/Spread"]
+unique_name_in_owner = true
+offset_left = 452.0
+offset_top = 18.0
+offset_right = 852.0
+offset_bottom = 388.0
+mouse_filter = 2
+script = ExtResource("3_lagoon")
+
+[node name="CoverCaption" type="Label" parent="Cover/Backdrop/Center/Spread"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 20.0
+offset_right = 424.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.97, 0.76, 0.47, 1)
+theme_override_fonts/font = SubResource("CaptionFace")
+theme_override_font_sizes/font_size = 15
+
+[node name="CoverTitle" type="Label" parent="Cover/Backdrop/Center/Spread"]
+unique_name_in_owner = true
+offset_top = 53.0
+offset_right = 431.0
+offset_bottom = 218.0
+theme_override_fonts/font = SubResource("TitleFace")
+theme_override_font_sizes/font_size = 70
+theme_override_colors/font_color = Color(0.97, 0.96, 0.90, 1)
+theme_override_constants/line_spacing = -11
+text = "Ice Slide\nMaze"
+
+[node name="CoverBody" type="Label" parent="Cover/Backdrop/Center/Spread"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 233.0
+offset_right = 435.0
+offset_bottom = 310.0
+theme_override_fonts/font = ExtResource("5_reading")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.79, 0.88, 0.85, 1)
+theme_override_constants/line_spacing = 3
+text = "Use the arrows or WASD to slide.\nWalls stop you. Land on the fish to win."
+
+[node name="CoverAction" type="Button" parent="Cover/Backdrop/Center/Spread"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 333.0
+offset_right = 194.0
+offset_bottom = 386.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("SignFace")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.08, 0.17, 0.18, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.17, 0.18, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.17, 0.18, 1)
+theme_override_styles/normal = SubResource("ActionStyle")
+theme_override_styles/hover = SubResource("ActionHover")
+theme_override_styles/pressed = SubResource("ActionHover")
+text = "Start game"
+
+[node name="EnterHint" type="Label" parent="Cover/Backdrop/Center/Spread"]
+offset_left = 212.0
+offset_top = 333.0
+offset_right = 420.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.65, 0.80, 0.78, 1)
+theme_override_fonts/font = ExtResource("5_reading")
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = "or press Enter"

@@ -36,10 +36,16 @@ func _draw() -> void:
 	for y in board.rows.size():
 		for x in board.rows[y].length():
 			var square := Rect2(origin + Vector2(x, y) * tile_size, Vector2.ONE * tile_size)
-			if board.is_wall(Vector2i(x, y)):
+			var tile := board.rows[y][x]
+			if tile == "G":
+				_draw_ice(square, x, y)
+				_draw_gate(square, board.gates_open)
+			elif tile == "#":
 				_draw_wall(square, x, y)
 			else:
 				_draw_ice(square, x, y)
+				if tile == "T":
+					_draw_switch(square, board.gates_open)
 	var half := Vector2(0.5, 0.5)
 	Pieces.draw_fish(self, origin + (Vector2(board.goal) + half) * tile_size, tile_size)
 	Pieces.draw_penguin(self, origin + (penguin_position + half) * tile_size, tile_size, facing, skating)
@@ -62,3 +68,40 @@ func _draw_ice(square: Rect2, x: int, y: int) -> void:
 	if (x + y * 3) % 4 == 0:
 		var p := square.position + square.size * Vector2(0.13, 0.75)
 		draw_line(p, p + Vector2(10, -5), Color("#effaf0"), 1.3, true)
+
+
+func _draw_switch(square: Rect2, open: bool) -> void:
+	var c := square.get_center()
+	var s := square.size.x
+	var amber := Color("#f7c15e")
+	var rim := Color("#834c20")
+	var radius := s * 0.34
+	var diamond := PackedVector2Array([c + Vector2.UP * radius, c + Vector2.RIGHT * radius,
+		c + Vector2.DOWN * radius, c + Vector2.LEFT * radius, c + Vector2.UP * radius])
+	draw_colored_polygon(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3]]), amber)
+	draw_polyline(diamond, rim, 2, true)
+	# The indicator rises when the gates open; the diamond remains visible at either height.
+	var tip := c + Vector2(0, -0.1 if open else 0.1) * s
+	var wing_y := 0.1 if open else -0.1
+	draw_polyline(PackedVector2Array([tip + Vector2(-0.11, wing_y) * s, tip,
+		tip + Vector2(0.11, wing_y) * s]), rim, 2.5, true)
+
+
+func _draw_gate(square: Rect2, open: bool) -> void:
+	var p := square.position
+	var s := square.size.x
+	var ink := Color("#235572")
+	var frost := Color("#91d4e4")
+	if not open:
+		var face := square.grow(-s * 0.07)
+		draw_rect(face, frost)
+		draw_rect(face, ink, false, 2)
+		for bar in range(3):
+			var y := 0.28 + 0.22 * bar
+			draw_line(p + Vector2(0.14, y) * s, p + Vector2(0.86, y) * s, ink, 2.5, true)
+	# Both tracks stay in place when the bars retract, leaving the middle clear.
+	for x: float in [0.12, 0.88]:
+		var a := p + Vector2(x, 0.17) * s
+		var b := p + Vector2(x, 0.83) * s
+		draw_line(a, b, ink, s * 0.115, true)
+		draw_line(a, b, frost, s * 0.045, true)

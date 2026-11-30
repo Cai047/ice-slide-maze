@@ -17,18 +17,22 @@ var won := false
 var motion: Tween
 
 @onready var view = $BoardView
+@onready var basic_instructions: String = $HowTo.text
 
 
 func _ready() -> void:
 	$Action.pressed.connect(_on_action)
-	start_level(0)
+	%CoverAction.pressed.connect(_on_action)
+	%CoverCaption.text = "%d PUZZLE MAZES" % Levels.LEVELS.size()
 
 
 func start_level(index: int) -> void:
 	if motion:
 		motion.kill()
+	$Cover.hide()
 	level_index = index
 	board = Board.new(PackedStringArray(Levels.LEVELS[index].rows))
+	$HowTo.text = "Stop on a gold diamond to\nopen or close the blue gates." if board.has_gates else basic_instructions
 	cell = board.start
 	move_count = 0
 	sliding = false
@@ -41,7 +45,7 @@ func start_level(index: int) -> void:
 
 
 func request_slide(direction: Vector2i) -> void:
-	if sliding or won:
+	if $Cover.visible or sliding or won:
 		return
 	var stop := board.slide(cell, direction)
 	if stop == cell:
@@ -60,18 +64,37 @@ func request_slide(direction: Vector2i) -> void:
 
 func _finish_slide(stop: Vector2i) -> void:
 	cell = stop
+	board.land_on(stop)
 	sliding = false
 	won = cell == board.goal
 	view.skating = false
 	view.queue_redraw()
 	_refresh_hud()
+	if won and level_index == Levels.LEVELS.size() - 1:
+		_show_victory()
+
+
+func _show_victory() -> void:
+	var finale: Dictionary = Levels.LEVELS[level_index]
+	%CoverCaption.text = "FINAL MAZE  /  %s" % str(finale.name).to_upper()
+	%CoverTitle.text = "All mazes\ncleared!"
+	%CoverBody.text = "You caught the last fish in %d moves." % move_count
+	if finale.has("par"):
+		%CoverBody.text += "\nShortest route: %d moves." % finale.par
+	%CoverAction.text = "Play again"
+	%Lagoon.victory = true
+	$Cover.show()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: Key = event.keycode
-	if DIRECTIONS.has(key):
+	if $Cover.visible:
+		if key not in [KEY_ENTER, KEY_KP_ENTER]:
+			return
+		_on_action()
+	elif DIRECTIONS.has(key):
 		request_slide(DIRECTIONS[key])
 	elif key == KEY_R:
 		start_level(level_index)
@@ -83,8 +106,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _on_action() -> void:
-	if won:
-		start_level((level_index + 1) % Levels.LEVELS.size())
+	if $Cover.visible:
+		start_level(0)
+	elif won:
+		start_level(level_index + 1)
 	else:
 		start_level(level_index)
 
@@ -92,11 +117,18 @@ func _on_action() -> void:
 func _refresh_hud() -> void:
 	$LevelCount.text = "MAZE  %02d / %02d" % [level_index + 1, Levels.LEVELS.size()]
 	$LevelName.text = Levels.LEVELS[level_index].name
+	var level: Dictionary = Levels.LEVELS[level_index]
+	$MovesCaption.text = "MOVES"
 	$Moves.text = str(move_count)
+	if won and level.has("par"):
+		$MovesCaption.text = "YOUR MOVES   /   SHORTEST"
+		$Moves.text = "%d / %d" % [move_count, level.par]
 	if won:
-		var finished := level_index == Levels.LEVELS.size() - 1
-		$Status.text = "All mazes cleared!" if finished else "Fish caught!"
-		$Action.text = "Play again    ↵" if finished else "Next maze    ↵"
+		$Status.text = "Fish caught!"
+		$Action.text = "Next maze    ↵"
 	else:
-		$Status.text = "Stop on the fish."
+		if board.has_gates:
+			$Status.text = "Gates open · Find the fish" if board.gates_open else "Gates closed · Find the fish"
+		else:
+			$Status.text = "Stop on the fish."
 		$Action.text = "Restart    R"
