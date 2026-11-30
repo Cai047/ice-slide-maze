@@ -13,6 +13,7 @@ Open `project.godot` in Godot 4.7 and press F5 to play.
 From this folder, run the Godot executable with:
 
 ```sh
+godot --headless --import  # Import the bundled fonts on a fresh checkout.
 godot --headless --fixed-fps 60 --script res://tests/test_maze.gd
 ```
 

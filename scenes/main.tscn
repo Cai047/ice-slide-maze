@@ -2,15 +2,24 @@
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="Script" path="res://scripts/board_view.gd" id="2_board"]
+[ext_resource type="FontFile" path="res://assets/fonts/NationalPark.ttf" id="4_park"]
+[ext_resource type="FontFile" path="res://assets/fonts/AtkinsonHyperlegibleNext.ttf" id="5_reading"]
 
-[sub_resource type="SystemFont" id="TitleFace"]
-font_names = PackedStringArray("Georgia", "Noto Serif", "DejaVu Serif")
+[sub_resource type="FontVariation" id="TitleFace"]
+resource_name = "National Park ExtraBold"
+base_font = ExtResource("4_park")
+variation_opentype = { "weight": 800.0 }
 
-[sub_resource type="SystemFont" id="Body"]
-font_names = PackedStringArray("Barlow", "Avenir Next", "DejaVu Sans")
+[sub_resource type="FontVariation" id="SignFace"]
+resource_name = "National Park Semibold"
+base_font = ExtResource("4_park")
+variation_opentype = { "weight": 650.0 }
 
-[sub_resource type="SystemFont" id="Mono"]
-font_names = PackedStringArray("IBM Plex Mono", "Menlo", "DejaVu Sans Mono")
+[sub_resource type="FontVariation" id="CaptionFace"]
+resource_name = "Atkinson Hyperlegible Next Semibold"
+base_font = ExtResource("5_reading")
+variation_opentype = { "weight": 600.0 }
+spacing_glyph = 1
 
 [sub_resource type="StyleBoxFlat" id="ActionStyle"]
 bg_color = Color(0.77, 0.90, 0.84, 1)
@@ -39,7 +48,7 @@ offset_right = 690.0
 offset_bottom = 111.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
 theme_override_fonts/font = SubResource("TitleFace")
-theme_override_font_sizes/font_size = 51
+theme_override_font_sizes/font_size = 58
 text = "Ice Slide Maze"
 
 [node name="HeaderRule" type="ColorRect" parent="."]
@@ -56,7 +65,7 @@ offset_top = 154.0
 offset_right = 910.0
 offset_bottom = 178.0
 theme_override_colors/font_color = Color(0.65, 0.83, 0.79, 1)
-theme_override_fonts/font = SubResource("Mono")
+theme_override_fonts/font = SubResource("CaptionFace")
 theme_override_font_sizes/font_size = 16
 text = "MAZE"
 
@@ -67,7 +76,7 @@ offset_right = 928.0
 offset_bottom = 243.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
 theme_override_fonts/font = SubResource("TitleFace")
-theme_override_font_sizes/font_size = 37
+theme_override_font_sizes/font_size = 34
 text = ""
 
 [node name="HowTo" type="Label" parent="."]
@@ -76,7 +85,7 @@ offset_top = 253.0
 offset_right = 922.0
 offset_bottom = 325.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
-theme_override_fonts/font = SubResource("Body")
+theme_override_fonts/font = ExtResource("5_reading")
 theme_override_font_sizes/font_size = 19
 text = "Pick a direction. You keep sliding
 until a wall stops you."
@@ -92,10 +101,10 @@ color = Color(0.26, 0.40, 0.42, 1)
 [node name="MovesCaption" type="Label" parent="."]
 offset_left = 610.0
 offset_top = 359.0
-offset_right = 760.0
+offset_right = 918.0
 offset_bottom = 383.0
 theme_override_colors/font_color = Color(0.65, 0.83, 0.79, 1)
-theme_override_fonts/font = SubResource("Mono")
+theme_override_fonts/font = SubResource("CaptionFace")
 theme_override_font_sizes/font_size = 15
 text = "MOVES"
 
@@ -105,8 +114,8 @@ offset_top = 384.0
 offset_right = 919.0
 offset_bottom = 433.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
-theme_override_fonts/font = SubResource("TitleFace")
-theme_override_font_sizes/font_size = 37
+theme_override_fonts/font = SubResource("SignFace")
+theme_override_font_sizes/font_size = 40
 text = "0"
 
 [node name="Status" type="Label" parent="."]
@@ -115,7 +124,7 @@ offset_top = 445.0
 offset_right = 918.0
 offset_bottom = 488.0
 theme_override_colors/font_color = Color(0.98, 0.76, 0.47, 1)
-theme_override_fonts/font = SubResource("Body")
+theme_override_fonts/font = ExtResource("5_reading")
 theme_override_font_sizes/font_size = 22
 text = ""
 
@@ -126,8 +135,8 @@ offset_right = 817.0
 offset_bottom = 549.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_fonts/font = SubResource("Body")
-theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = SubResource("SignFace")
+theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.08, 0.17, 0.18, 1)
 theme_override_colors/font_hover_color = Color(0.08, 0.17, 0.18, 1)
 theme_override_colors/font_pressed_color = Color(0.08, 0.17, 0.18, 1)
@@ -142,6 +151,6 @@ offset_top = 630.0
 offset_right = 892.0
 offset_bottom = 660.0
 theme_override_colors/font_color = Color(0.65, 0.83, 0.79, 1)
-theme_override_fonts/font = SubResource("Body")
+theme_override_fonts/font = ExtResource("5_reading")
 theme_override_font_sizes/font_size = 16
 text = "Arrow keys or WASD to slide     ·     R to restart"
