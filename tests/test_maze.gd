@@ -16,6 +16,17 @@ const SOLUTIONS := [
 	# Twin ridges
 	[Vector2i(6, 4), Vector2i(6, 1), Vector2i(1, 1), Vector2i(1, 6),
 		Vector2i(2, 6), Vector2i(2, 4), Vector2i(3, 4), Vector2i(3, 5)],
+	# Double switchback
+	[Vector2i(5, 1), Vector2i(4, 1), Vector2i(4, 5), Vector2i(6, 5),
+		Vector2i(6, 3), Vector2i(1, 3), Vector2i(1, 6), Vector2i(3, 6)],
+	# Split inlet
+	[Vector2i(3, 7), Vector2i(3, 1), Vector2i(1, 1), Vector2i(1, 4),
+		Vector2i(5, 4), Vector2i(5, 7), Vector2i(7, 7), Vector2i(7, 5),
+		Vector2i(5, 5)],
+	# One last pass
+	[Vector2i(7, 7), Vector2i(4, 7), Vector2i(4, 4), Vector2i(1, 4),
+		Vector2i(1, 7), Vector2i(2, 7), Vector2i(2, 2), Vector2i(3, 2),
+		Vector2i(3, 5), Vector2i(7, 5)],
 ]
 
 var checks := 0
