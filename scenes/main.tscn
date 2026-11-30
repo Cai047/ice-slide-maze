@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[sub_resource type="SystemFont" id="TitleFace"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "DejaVu Serif")
+
+[node name="IceSlideMaze" type="Node2D"]
+
+[node name="Title" type="Label" parent="."]
+offset_left = 42.0
+offset_top = 36.0
+offset_right = 690.0
+offset_bottom = 111.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.89, 1)
+theme_override_fonts/font = SubResource("TitleFace")
+theme_override_font_sizes/font_size = 51
+text = "Ice Slide Maze"
