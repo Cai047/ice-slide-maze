@@ -10,6 +10,12 @@ const SOLUTIONS := [
 	[Vector2i(5, 3), Vector2i(5, 1), Vector2i(3, 1), Vector2i(3, 3)],
 	[Vector2i(1, 1), Vector2i(6, 1), Vector2i(6, 2), Vector2i(3, 2),
 		Vector2i(3, 4), Vector2i(4, 4)],
+	# Side channel
+	[Vector2i(7, 5), Vector2i(1, 5), Vector2i(1, 1), Vector2i(4, 1),
+		Vector2i(4, 3), Vector2i(5, 3), Vector2i(5, 2)],
+	# Twin ridges
+	[Vector2i(6, 4), Vector2i(6, 1), Vector2i(1, 1), Vector2i(1, 6),
+		Vector2i(2, 6), Vector2i(2, 4), Vector2i(3, 4), Vector2i(3, 5)],
 ]
 
 var checks := 0
@@ -37,6 +43,15 @@ func _run() -> void:
 		await _play_solution(game, index, 0.01)
 		if index == 0:
 			await _play_solution(game, index, 0.04)
+		var advance := InputEventKey.new()
+		advance.keycode = KEY_ENTER
+		advance.pressed = true
+		root.push_input(advance, true)
+		advance.pressed = false
+		root.push_input(advance, true)
+		var next_index := (index + 1) % Levels.LEVELS.size()
+		_check(game.level_index == next_index and game.cell == game.board.start and not game.won,
+			"Enter advances one maze and wraps after the final maze")
 		_report("Level %d solution" % (index + 1), before)
 	game.free()
 	print("Ice Slide Maze: %d checks, %d failures." % [checks, failures])
